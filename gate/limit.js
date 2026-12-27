@@ -4,14 +4,14 @@
 const LOCK_MS = 15 * 60 * 1000;
 const MAX_TRIES = 5;
 
-let tableReady = false;
+const readyDbs = new WeakSet();
 
 async function ensureTable(env) {
-  if (tableReady) return;
+  if (readyDbs.has(env.DB)) return;
   await env.DB.prepare(
     'CREATE TABLE IF NOT EXISTS gate_attempts (key TEXT PRIMARY KEY, count INTEGER NOT NULL, expires_at INTEGER NOT NULL)'
   ).run();
-  tableReady = true;
+  readyDbs.add(env.DB);
 }
 
 // 家用宽带的 IPv6（新一代网络地址）后半段可以随意换，只看前半段

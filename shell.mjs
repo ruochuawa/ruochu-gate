@@ -1,4 +1,4 @@
-// 让主站的看门程序（gate/worker.js，原来跑在 Cloudflare 上）能在普通服务器上原样运行。
+// 让看门程序（gate/worker.js，原来跑在 Cloudflare 上）能在普通服务器上原样运行。
 // 看门的规矩全在 worker.js 里，这里只补上它要用的四样东西：取文件、记试错次数、发视频、认访客地址。
 // 前面必须有一个网页服务（Caddy）负责加密，并把真实访客地址写在 X-Forwarded-For 的最后一个。
 import { createHash } from 'node:crypto';

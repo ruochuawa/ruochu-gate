@@ -1,45 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>门后示例页 · Ruochu Gate</title>
+  <title>Ruochu Gate 示例受保护站点</title>
   <style>
-    :root { color-scheme: dark; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at 50% 20%, #1e293b, #0f172a 70%);
-      color: #e2e8f0;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      padding: 24px;
-    }
-    main {
-      max-width: 560px;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      border-radius: 16px;
-      padding: 28px 32px;
-      line-height: 1.7;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-    h1 { margin: 0 0 12px; font-size: 1.4rem; color: #f8fafc; }
-    p { margin: 0 0 12px; color: #cbd5e1; }
-    code {
-      background: rgba(148, 163, 184, 0.16);
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-size: 0.92em;
-    }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; display: grid; place-items: center; min-height: 100vh; }
+    main { max-width: 560px; padding: 32px; border-radius: 16px; background: #1e293b; box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
+    h1 { margin-top: 0; font-size: 1.5rem; }
+    p { line-height: 1.7; color: #cbd5e1; }
+    code { background: #0f172a; padding: 2px 6px; border-radius: 6px; color: #38bdf8; }
   </style>
 </head>
 <body>
   <main>
-    <h1>通行证核验通过</h1>
-    <p>这里是被 <code>ruochu-gate</code> 保护的门后静态站点示例内容。未持有有效签名通行证的请求会被拦在门外并返回 <code>401</code> 门禁页。</p>
-    <p>每一个通行证都与签发它的邀请码摘要绑定；从配置中移除某个邀请码后，该邀请码对应的通行证会立即失效，不影响其他访客。</p>
+    <h1>欢迎进入受保护站点</h1>
+    <p>你已经通过邀请码门禁验证，并拿到了签名通行证 <code>__Host-pass</code>。</p>
+    <p>将你自己的静态构建产物放入目录并通过 <code>SITE_DIR</code> 指向它，即可用同一套门禁逻辑保护整站页面、图片、模型与大视频分片。</p>
   </main>
 </body>
 </html>

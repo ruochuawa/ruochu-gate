@@ -1,9 +1,8 @@
 node_modules/
-dist/
-dist-gate/
-*.db
-*.sqlite
-*.sqlite-wal
-*.sqlite-shm
-.env
+.wrangler/
 .dev.vars
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.log

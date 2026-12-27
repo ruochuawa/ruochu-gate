@@ -1,16 +1,17 @@
 name = "ruochu-gate"
 main = "gate/worker.js"
-compatibility_date = "2026-01-01"
+compatibility_date = "2026-04-01"
 
 [assets]
-directory = "./dist-gate"
+directory = "./sample-site"
 binding = "ASSETS"
 run_worker_first = true
 
-# 部署至 Cloudflare Workers 前需配置的密钥与数据库：
-# wrangler secret put PASS_SECRET
-# wrangler secret put INVITE_CODES
-# wrangler d1 create ruochu-gate-db
+# 部署前创建 D1 数据库用于记录试错限次，并取消下方注释：
+#   npx wrangler d1 create ruochu-gate-db
+#   npx wrangler secret put INVITE_CODES
+#   npx wrangler secret put PASS_SECRET
+#
 # [[d1_databases]]
 # binding = "DB"
 # database_name = "ruochu-gate-db"
